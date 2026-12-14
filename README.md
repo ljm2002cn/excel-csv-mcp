@@ -4,6 +4,33 @@ A local MCP server (stdio) that gives your AI assistant three spreadsheet cleanu
 
 No pandas. The server is Python standard library plus `openpyxl`.
 
+## Run it without installing anything (straight from git)
+
+This package is not on PyPI yet, so point `uvx` or `pipx` at the repository instead:
+
+```bash
+# uv — https://docs.astral.sh/uv/
+uvx --from git+https://github.com/ljm2002cn/excel-csv-mcp excel-csv-mcp
+
+# pipx — https://pipx.pypa.io/
+pipx run --spec git+https://github.com/ljm2002cn/excel-csv-mcp excel-csv-mcp
+```
+
+Either command builds the package in an isolated environment and starts the stdio server, so expect no output until you write a JSON-RPC line on stdin (logs go to stderr, Ctrl-C to stop). Both were run against this repository before this section was written: `initialize` and `tools/list` came back with all three tools, and a `tools/call` of `merge_csv` on `examples/merge/inbox/` returned `rows_in: 8`, `duplicates_removed: 1`, `rows_out: 7`, columns `Order ID, Customer, Amount, Country, Tax`.
+
+To point Claude Desktop or Cursor at the git install instead of a clone, use `uvx` as the command:
+
+```json
+{
+  "mcpServers": {
+    "excel-csv": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ljm2002cn/excel-csv-mcp", "excel-csv-mcp"]
+    }
+  }
+}
+```
+
 ## 30-second install
 
 ```bash
