@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "excel-csv-mcp",
+  "display_name": "Excel & CSV Toolkit",
+  "version": "1.0.0",
+  "description": "Local MCP server: merge CSV files, clean an XLSX workbook, and reconcile two tables by ID. Nothing is uploaded.",
+  "long_description": "A local stdio MCP server with three spreadsheet tools: `merge_csv` (merge several CSVs, align columns by header, optional dedupe by key), `clean_xlsx` (trim spaces and invisible characters, normalize text dates to ISO, convert text-stored numbers) and `diff_tables` (reconcile two tables by an ID column with changed cells and amount differences).\n\nEvery tool only reads and writes paths on the machine running the server: no uploads, no API key, no network calls. Python standard library plus `openpyxl` as the only dependency. This bundle runs the published source with `uvx --from git+https://github.com/ljm2002cn/excel-csv-mcp`, so it always tracks the repository's main branch; the same files are also bundled inside this package for inspection.",
+  "author": {
+    "name": "ljm2002cn",
+    "url": "https://github.com/ljm2002cn"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ljm2002cn/excel-csv-mcp"
+  },
+  "homepage": "https://ljm2002cn.github.io/excel-csv-mcp/",
+  "documentation": "https://github.com/ljm2002cn/excel-csv-mcp#readme",
+  "support": "https://github.com/ljm2002cn/excel-csv-mcp/issues",
+  "server": {
+    "type": "python",
+    "entry_point": "excel_csv_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ljm2002cn/excel-csv-mcp",
+        "excel-csv-mcp"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "merge_csv",
+      "description": "Merge several local CSV files into one table. Columns are aligned by header name; each output row gets a source_file column. Optionally keep only the first (or last) row per key column."
+    },
+    {
+      "name": "clean_xlsx",
+      "description": "Clean an .xlsx workbook and write a new copy: trim spaces and invisible characters (including U+00A0), rewrite text dates as ISO YYYY-MM-DD, and convert text-stored numbers to real numbers."
+    },
+    {
+      "name": "diff_tables",
+      "description": "Reconcile two tables (CSV or XLSX) by an ID column. Reports matched keys, keys only on one side, changed cells, and per-key amount differences; optionally writes a diff report CSV."
+    }
+  ],
+  "keywords": ["mcp", "csv", "excel", "xlsx", "spreadsheet", "data-cleaning", "local", "offline"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.9"
+    }
+  }
+}
