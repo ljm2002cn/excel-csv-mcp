@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ljm2002cn/excel-csv-mcp",
+  "title": "Excel/CSV Toolkit",
+  "description": "Local MCP server: merge CSV, clean XLSX, reconcile tables by ID.",
+  "repository": {
+    "url": "https://github.com/ljm2002cn/excel-csv-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ljm2002cn/excel-csv-mcp/releases/download/v1.0.0/excel-csv-mcp-1.0.0.mcpb",
+      "fileSha256": "ef6c6bcc90ebf0c0b41d2ecc94bd5eecac2b4572a5fa0790bd1d3da9662b803d",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
