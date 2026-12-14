@@ -1,5 +1,7 @@
 # excel-csv-mcp
 
+<!-- mcp-name: io.github.ljm2002cn/excel-csv-mcp -->
+
 A local MCP server (stdio) that gives your AI assistant three spreadsheet cleanup tools it can call on real files on your machine: merge CSVs, clean an XLSX, reconcile two tables by ID. Nothing is uploaded.
 
 No pandas. The server is Python standard library plus `openpyxl`.

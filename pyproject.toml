@@ -1,14 +1,38 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "excel-csv-mcp"
 version = "1.0.0"
 description = "Local MCP server: merge CSV files, clean XLSX, reconcile two tables by ID."
+readme = "README.md"
 requires-python = ">=3.9"
+authors = [{ name = "ljm2002cn" }]
+keywords = ["mcp", "mcp-server", "csv", "excel", "xlsx", "spreadsheet", "data-cleaning"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Utilities",
+]
 dependencies = ["openpyxl>=3.1"]
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/ljm2002cn/excel-csv-mcp"
+Source = "https://github.com/ljm2002cn/excel-csv-mcp"
+Issues = "https://github.com/ljm2002cn/excel-csv-mcp/issues"
+Glama = "https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp"
 
 [project.scripts]
 excel-csv-mcp = "excel_csv_mcp.server:main"
