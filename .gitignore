@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp.xlsx
+.DS_Store
+build/
+dist/
+*.egg-info/

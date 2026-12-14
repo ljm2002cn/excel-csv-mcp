@@ -1,0 +1,8 @@
+﻿Order ID,Customer,Amount,Country,Tax,source_file
+1001,Ada Fields,120.00,US,01-january.csv
+1002,Bo Lin,80.50,US,01-january.csv
+1003,Cy Marsh,45.00,GB,01-january.csv
+1004,Dee Fox,210.00,DE,12.60,02-february.csv
+1005,Eli Reed,33.25,CA,2.00,02-february.csv
+1006,Fay Quill,99.99,US,,03-march.csv
+1007,Gus Vale,15.10,AU,,03-march.csv
