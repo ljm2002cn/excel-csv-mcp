@@ -102,6 +102,13 @@ If you would rather run the same cleanup as a packaged tool instead of wiring up
 
 These are paid downloads; this repository is free and MIT.
 
+## Directory Listings
+
+<!-- Glama listing backlink reserved: replace URL once Glama Add Server is completed -->
+<!-- <a href="https://glama.ai/mcp/servers/@ljm2002cn/excel-csv-mcp"><img width="380" height="200" src="https://glama.ai/mcp/servers/@ljm2002cn/excel-csv-mcp/badge" alt="excel-csv-mcp MCP server" /></a> -->
+
+- Listed on [mcpservers.org](https://mcpservers.org/) (pending review) and [chatmcp/mcpso#9753](https://github.com/chatmcp/mcpso/issues/9753)
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Example data is fictional.
