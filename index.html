@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>excel-csv-mcp — Free Local MCP Server for CSV &amp; Excel Cleanup (merge, clean, diff)</title>
+<meta name="description" content="excel-csv-mcp is a free, MIT-licensed local MCP server with three tools: merge CSV files, clean an XLSX workbook, and reconcile two tables by ID. Nothing is uploaded. Run it from git with uvx or pipx — no install needed.">
+<meta name="keywords" content="MCP server, Model Context Protocol, CSV merge, Excel cleanup, XLSX, spreadsheet diff, reconcile tables, uvx, pipx, free, open source">
+<link rel="canonical" href="https://ljm2002cn.github.io/excel-csv-mcp/">
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6570; --line:#e3e7ec; --bg:#fff; --accent:#0b6b4f; --code-bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 30px; line-height:1.25; margin: 0 0 12px; letter-spacing:-0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 18px; color: var(--muted); }
+  .tag { display:inline-block; font-size:13px; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:1px 10px; margin-bottom:16px; }
+  code, pre { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  pre { background: var(--code-bg); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  code.inline { background: var(--code-bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:14px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tools h3 { font-size:16px; margin: 18px 0 6px; }
+  .tools p { margin: 0 0 8px; color: var(--muted); }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin: 18px 0 4px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:8px; font-size:15px; }
+  .btn-primary { background: var(--accent); color:#fff; }
+  .btn-ghost { border:1px solid var(--line); color: var(--ink); }
+  footer { margin-top: 48px; padding-top: 16px; border-top:1px solid var(--line); font-size:14px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">Free · MIT · Local-only</span>
+  <h1>excel-csv-mcp</h1>
+  <p class="lead">A local MCP server (stdio) that gives your AI assistant three spreadsheet tools it can call on real files on your machine: merge CSVs, clean an XLSX, reconcile two tables by ID. Nothing is uploaded.</p>
+
+  <p>Runs on the Python standard library plus <code class="inline">openpyxl</code> — no pandas. It is a single process that speaks JSON-RPC over stdin/stdout, so Claude Desktop, Cursor and any other MCP client can call it.</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/ljm2002cn/excel-csv-mcp">Source on GitHub</a>
+    <a class="btn btn-ghost" href="https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp">Test it in the MCP Inspector</a>
+  </div>
+
+  <h2>Run it straight from git (no install)</h2>
+  <p>The package is not on PyPI yet, so point <code class="inline">uvx</code> or <code class="inline">pipx</code> at the repository. Each builds the package in an isolated environment and starts the stdio server:</p>
+<pre># uv — https://docs.astral.sh/uv/
+uvx --from git+https://github.com/ljm2002cn/excel-csv-mcp excel-csv-mcp
+
+# pipx — https://pipx.pypa.io/
+pipx run --spec git+https://github.com/ljm2002cn/excel-csv-mcp excel-csv-mcp</pre>
+  <p>Expect no output until you write a JSON-RPC line on stdin; logs go to stderr. Ctrl-C stops it.</p>
+  <p>To add it to Claude Desktop or Cursor without a clone, use <code class="inline">uvx</code> as the command:</p>
+<pre>{
+  "mcpServers": {
+    "excel-csv": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ljm2002cn/excel-csv-mcp", "excel-csv-mcp"]
+    }
+  }
+}</pre>
+
+  <h2>The three tools</h2>
+  <div class="tools">
+    <h3>merge_csv</h3>
+    <p>Merge several local CSV files into one table. Columns are aligned by header name; each output row gets a <code class="inline">source_file</code> column. Optionally keep only the first (or last) row per key column. Returns row counts and the written file path.</p>
+<pre>Call merge_csv with paths ["inbox/01-january.csv","inbox/02-february.csv","inbox/03-march.csv"],
+key "Order ID", out "out/merged.csv". Tell me rows in, duplicates removed, rows out.
+→ rows_in: 8   duplicates_removed: 1   rows_out: 7</pre>
+    <h3>clean_xlsx</h3>
+    <p>Clean an <code class="inline">.xlsx</code> workbook and write a new copy. Trims leading/trailing spaces and invisible characters (including non-breaking space U+00A0), rewrites text dates as ISO <code class="inline">YYYY-MM-DD</code>, and converts text-stored numbers to real numbers. Returns a change summary per sheet.</p>
+<pre>Call clean_xlsx on examples/clean/dirty.xlsx, write examples/out/dirty.cleaned.xlsx,
+then report how many cells were trimmed, dates normalized and numbers converted, and which date was left ambiguous.
+→ cells_trimmed: 9   dates_normalized: 5   numbers_converted: 8   ambiguous_dates_left: 1</pre>
+    <h3>diff_tables</h3>
+    <p>Reconcile two tables (CSV or XLSX) by an ID column. Reports matched keys, keys only in one side, changed cells, and per-key amount differences. Optionally writes a five-column diff report CSV.</p>
+<pre>Call diff_tables on examples/diff/left.csv and examples/diff/right.csv with key "Order ID"
+and amount_column "Amount", write the report to examples/out/diff-report.csv, and summarize the amount difference.
+→ matched: 3   only_in_left: 1   only_in_right: 1   changed_cells: 2   amount_total_abs_diff: 5.0</pre>
+  </div>
+
+  <h2>Limits (read this)</h2>
+  <ul>
+    <li><strong>No OCR and no PDF.</strong> <code class="inline">.xlsx</code> and <code class="inline">.csv</code> only; save <code class="inline">.xls</code> as <code class="inline">.xlsx</code> first. No <code class="inline">.xlsm</code> macros.</li>
+    <li><strong>No cloud and no uploads.</strong> Every tool only reads and writes paths on the machine running the server. No API key, no network call.</li>
+    <li><strong>Formatting is not preserved in general.</strong> Charts, images, pivot tables, macros and conditional formatting are out of scope.</li>
+    <li><strong>Dates are not guessed.</strong> Two-digit-day/month formats with both parts ≤ 12 are reported as ambiguous and left unchanged.</li>
+  </ul>
+
+  <h2>Prefer a ready-made package?</h2>
+  <p>If you would rather run the same kind of cleanup as a packaged tool instead of wiring up an MCP server, there is a double-click <a href="https://liujimmy4.gumroad.com/l/google-sheets-auto-report">Google Sheets Auto-Report Script</a> and a <a href="https://liujimmy4.gumroad.com/">full store of packaged spreadsheets</a>. These are paid downloads; this server is free and MIT.</p>
+
+  <footer>
+    <p>excel-csv-mcp is released under the <a href="https://github.com/ljm2002cn/excel-csv-mcp/blob/main/LICENSE">MIT License</a>. Maintained by <a href="https://github.com/ljm2002cn">ljm2002cn</a>. Example data is fictional.</p>
+    <p><a href="https://github.com/ljm2002cn/excel-csv-mcp">github.com/ljm2002cn/excel-csv-mcp</a></p>
+  </footer>
+</main>
+</body>
+</html>
