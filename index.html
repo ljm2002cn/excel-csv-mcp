@@ -25,6 +25,13 @@
   .tools h3 { font-size:16px; margin: 18px 0 6px; }
   .tools p { margin: 0 0 8px; color: var(--muted); }
   .cta { display:flex; flex-wrap:wrap; gap:12px; margin: 18px 0 4px; }
+  .steps { list-style:none; counter-reset:step; margin: 18px 0 8px; padding:0; display:grid; gap:12px; }
+  .steps li { counter-increment:step; border:1px solid var(--line); border-radius:10px; padding: 14px 16px 14px 52px; position:relative; }
+  .steps li::before { content: counter(step); position:absolute; left:14px; top:14px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .steps h3 { font-size:16px; margin:0 0 4px; }
+  .steps p { margin:0 0 8px; color:var(--muted); }
+  .steps p:last-child { margin-bottom:0; }
+  .steps .btn { margin-top:8px; margin-right:8px; font-size:14px; padding:8px 14px; }
   .btn { display:inline-block; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:8px; font-size:15px; }
   .btn-primary { background: var(--accent); color:#fff; }
   .btn-ghost { border:1px solid var(--line); color: var(--ink); }
@@ -37,14 +44,26 @@
 <main class="wrap">
   <span class="tag">Free · MIT · Local-only</span>
   <h1>excel-csv-mcp</h1>
-  <p class="lead">A local MCP server (stdio) that gives your AI assistant three spreadsheet tools it can call on real files on your machine: merge CSVs, clean an XLSX, reconcile two tables by ID. Nothing is uploaded.</p>
+  <p class="lead">Three monthly CSVs with a duplicate order? An export full of non-breaking spaces and text dates? Two tables you need reconciled by ID? This local MCP server gives your AI assistant the tools to fix all three — on your own machine, nothing uploaded.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>The spreadsheet problem</h3>
+      <p>Several files to merge and de-duplicate, a dirty <code class="inline">.xlsx</code> (stray spaces, NBSP, dates stored as text, numbers stored as text), or two tables to reconcile by an ID column.</p>
+    </li>
+    <li>
+      <h3>Our free tool fixes it</h3>
+      <p><code class="inline">merge_csv</code>, <code class="inline">clean_xlsx</code> and <code class="inline">diff_tables</code>, called by Claude Desktop, Cursor or any MCP client. Free, MIT, runs from git with one command:
+      <a class="btn btn-primary" href="https://github.com/ljm2002cn/excel-csv-mcp">Source on GitHub</a>
+      <a class="btn btn-ghost" href="https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp">Try it in the MCP Inspector</a></p>
+    </li>
+    <li>
+      <h3>Or use a ready-made package</h3>
+      <p>Prefer not to wire up a server? The same cleanup, packaged: <a href="https://liujimmy4.gumroad.com/l/google-sheets-auto-report">Google Sheets Auto-Report ($19)</a>, <a href="https://liujimmy4.gumroad.com/l/python-csv-batch-cleanup">Python CSV Batch Cleanup ($19)</a>, <a href="https://liujimmy4.gumroad.com/l/form-to-sheet-recipes">Form-to-Sheet Recipes ($19)</a>, or the <a href="https://liujimmy4.gumroad.com/l/spreadsheet-automation-bundle">$59 bundle</a> that combines them.</p>
+    </li>
+  </ol>
 
   <p>Runs on the Python standard library plus <code class="inline">openpyxl</code> — no pandas. It is a single process that speaks JSON-RPC over stdin/stdout, so Claude Desktop, Cursor and any other MCP client can call it.</p>
-
-  <div class="cta">
-    <a class="btn btn-primary" href="https://github.com/ljm2002cn/excel-csv-mcp">Source on GitHub</a>
-    <a class="btn btn-ghost" href="https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp">Test it in the MCP Inspector</a>
-  </div>
 
   <h2>Run it straight from git (no install)</h2>
   <p>The package is not on PyPI yet, so point <code class="inline">uvx</code> or <code class="inline">pipx</code> at the repository. Each builds the package in an isolated environment and starts the stdio server:</p>
