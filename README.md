@@ -109,6 +109,18 @@ These are paid downloads; this repository is free and MIT.
 
 - Listed on [mcpservers.org](https://mcpservers.org/) (pending review) and [chatmcp/mcpso#9753](https://github.com/chatmcp/mcpso/issues/9753)
 
+## Related tools
+
+Same cleanup, in a browser tab — no install:
+
+- [Excel merge tool](https://ljm2002cn.github.io/ocl12-pages/excel-tool.html) — merge two CSVs in the browser.
+- [dedupe-csv](https://ljm2002cn.github.io/automation-packs/dedupe-csv.html) — remove duplicate rows by key.
+- [csv-merge](https://ljm2002cn.github.io/automation-packs/csv-merge.html) — merge many CSVs, columns aligned by header.
+- [csv-diff](https://ljm2002cn.github.io/automation-packs/csv-diff.html) — diff two CSVs by key column.
+
+More packaged versions: [liujimmy4.gumroad.com](https://liujimmy4.gumroad.com).
+>>>>>>> 24d853b (README: add Related tools section)
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Example data is fictional.
