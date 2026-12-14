@@ -6,6 +6,11 @@ A local MCP server (stdio) that gives your AI assistant three spreadsheet cleanu
 
 No pandas. The server is Python standard library plus `openpyxl`.
 
+**Listed in the official MCP Registry** — `io.github.ljm2002cn/excel-csv-mcp`
+
+[![Glama quality score](https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ljm2002cn/excel-csv-mcp)
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=excel-csv-mcp) · [One-click install bundle (.mcpb)](https://github.com/ljm2002cn/excel-csv-mcp/releases/download/v1.0.0/excel-csv-mcp-1.0.0.mcpb) · [Landing page](https://ljm2002cn.github.io/excel-csv-mcp/)
+
 ## Run it without installing anything (straight from git)
 
 This package is not on PyPI yet, so point `uvx` or `pipx` at the repository instead:
