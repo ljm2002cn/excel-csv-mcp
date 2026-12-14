@@ -119,7 +119,6 @@ Same cleanup, in a browser tab — no install:
 - [csv-diff](https://ljm2002cn.github.io/automation-packs/csv-diff.html) — diff two CSVs by key column.
 
 More packaged versions: [liujimmy4.gumroad.com](https://liujimmy4.gumroad.com).
->>>>>>> 24d853b (README: add Related tools section)
 
 ## License
 
