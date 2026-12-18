@@ -1,5 +1,7 @@
 # excel-csv-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ljm2002cn-excel-csv-mcp-5a71d073/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ljm2002cn-excel-csv-mcp-5a71d073)
+
 <!-- mcp-name: io.github.ljm2002cn/excel-csv-mcp -->
 
 A local MCP server (stdio) that gives your AI assistant three spreadsheet cleanup tools it can call on real files on your machine: merge CSVs, clean an XLSX, reconcile two tables by ID. Nothing is uploaded.
